@@ -1,20 +1,27 @@
 'use client';
-import { Button } from "@/components/ui/button";
-import { SignedIn } from "@clerk/clerk-react";
-import { SignedOut, SignOutButton, SignUpButton } from "@clerk/nextjs";
+
+import CTA from "@/components/ui/landing/CTA";
+import Footer from "@/components/ui/landing/Footer";
+import Header from "@/components/ui/landing/Header";
+import Hero from "@/components/ui/landing/Hero";
+import HowItWork from "@/components/ui/landing/HowItWork";
+import PricingSection from "@/components/ui/landing/PricingSection";
+import WhatToAsk from "@/components/ui/landing/WhatToAsk";
 import Image from "next/image";
 
-export default function Home() {
-  return(<div>
-    <h1> Home page</h1>
-    <SignedOut>
-    <SignUpButton mode="modal">Sign Up</SignUpButton>
-    </SignedOut>
 
-     <SignedIn>
-        <SignOutButton>LogOut</SignOutButton>
-     </SignedIn>
-    
-  </div>
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <Hero  />
+      <HowItWork />
+      <WhatToAsk />
+      <PricingSection />
+      <CTA />
+      <Footer />
+
+
+    </div>
   );
 }
