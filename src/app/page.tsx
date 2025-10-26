@@ -1,16 +1,19 @@
-'use client';
 
-import CTA from "@/components/ui/landing/CTA";
-import Footer from "@/components/ui/landing/Footer";
-import Header from "@/components/ui/landing/Header";
-import Hero from "@/components/ui/landing/Hero";
-import HowItWork from "@/components/ui/landing/HowItWork";
-import PricingSection from "@/components/ui/landing/PricingSection";
-import WhatToAsk from "@/components/ui/landing/WhatToAsk";
+import CTA from "@/components/landing/CTA";
+import Header from "@/components/landing/Header";
+import Hero from "@/components/landing/Hero";
+import HowItWork from "@/components/landing/HowItWork";
+import PricingSection from "@/components/landing/PricingSection";
+import WhatToAsk from "@/components/landing/WhatToAsk";
+import { currentUser } from "@clerk/nextjs/server";
 import Image from "next/image";
+import { redirect } from "next/navigation";
+import { Footer } from "react-day-picker";
 
 
-export default function Home() {
+export default async function Home() {
+  const user = await currentUser();
+  if(user) redirect("/dashboard")
   return (
     <div className="min-h-screen bg-background">
       <Header />
